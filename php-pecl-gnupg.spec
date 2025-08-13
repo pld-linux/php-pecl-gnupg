@@ -5,13 +5,14 @@ Summary:	%{modname} - wrapper around the gpgme library
 Summary(pl.UTF-8):	%{modname} - wrapper biblioteki gpgme
 Name:		%{php_name}-pecl-%{modname}
 Version:	1.4.0
-Release:	1
+Release:	2
 License:	BSD, revised
 Group:		Development/Languages/PHP
 Source0:	http://pecl.php.net/get/%{modname}-%{version}.tgz
 # Source0-md5:	2354cb56168d8ea0f643e548e139d013
+Patch0:		%{modname}-gpgme2.patch
 URL:		http://pecl.php.net/package/gnupg/
-BuildRequires:	%{php_name}-devel >= 3:5.0.4
+BuildRequires:	%{php_name}-devel >= 3:5.2.0
 BuildRequires:	gpgme-devel
 BuildRequires:	re2c
 BuildRequires:	rpmbuild(macros) >= 1.650
@@ -35,7 +36,8 @@ To rozszerzenie ma w PECL status: %{status}.
 
 %prep
 %setup -qc
-mv %{modname}-%{version}/* .
+%{__mv} %{modname}-%{version}/* .
+%patch -P0 -p1
 
 %build
 export CFLAGS="%{rpmcflags} -D_FILE_OFFSET_BITS=64"

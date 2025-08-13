@@ -1,0 +1,40 @@
+--- php-pecl-gnupg-1.4.0/gnupg.c.orig	2016-08-29 21:02:44.000000000 +0200
++++ php-pecl-gnupg-1.4.0/gnupg.c	2025-08-13 21:17:35.736649218 +0200
+@@ -215,7 +215,9 @@ phpc_function_entry gnupg_methods[] = {
+ 	PHP_FALIAS(addencryptkey,       gnupg_addencryptkey,    NULL)
+ 	PHP_FALIAS(adddecryptkey,       gnupg_adddecryptkey,    NULL)
+ 	PHP_FALIAS(deletekey,           gnupg_deletekey,        NULL)
++#if GPGME_VERSION_NUMBER < 0x020000  /* GPGME < 2.0.0 */
+ 	PHP_FALIAS(gettrustlist,        gnupg_gettrustlist,     NULL)
++#endif
+ 	PHP_FALIAS(listsignatures,      gnupg_listsignatures,   NULL)
+ 	PHP_FALIAS(seterrormode,        gnupg_seterrormode,     NULL)
+ 	PHPC_FE_END
+@@ -262,7 +264,9 @@ static zend_function_entry gnupg_functio
+ 	PHP_FE(gnupg_addencryptkey,		NULL)
+ 	PHP_FE(gnupg_adddecryptkey,		NULL)
+ 	PHP_FE(gnupg_deletekey,			NULL)
++#if GPGME_VERSION_NUMBER < 0x020000  /* GPGME < 2.0.0 */
+ 	PHP_FE(gnupg_gettrustlist,		NULL)
++#endif
+ 	PHP_FE(gnupg_listsignatures,	NULL)
+ 	PHP_FE(gnupg_seterrormode,		NULL)
+ 	{NULL, NULL, NULL}
+@@ -1465,6 +1469,8 @@ PHP_FUNCTION(gnupg_deletekey)
+ }
+ /* }}} */
+ 
++#if GPGME_VERSION_NUMBER < 0x020000  /* GPGME < 2.0.0 */
++
+ /* {{{ proto array gnupg_gettrustlist(string pattern)
+ * searching for trust items which match PATTERN
+ */
+@@ -1508,6 +1514,8 @@ PHP_FUNCTION(gnupg_gettrustlist)
+ }
+ /* }}} */
+ 
++#endif
++
+ /* {{{ proto array gnupg_listsignatures(string keyid) */
+ PHP_FUNCTION(gnupg_listsignatures)
+ {
